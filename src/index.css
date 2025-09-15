@@ -1,0 +1,202 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --primary: 207 94% 84%;
+    --primary-foreground: 213 71% 20%; 
+    
+    --navy: 213 71% 20%;
+    --navy-foreground: 0 0% 100%;
+    
+    --blue-medium: 216 65% 56%;
+    --blue-medium-foreground: 0 0% 100%;
+    
+    --blue-light: 210 100% 95%; 
+    --blue-light-foreground: 213 71% 20%;
+    
+    --background: 0 0% 100%;
+    --foreground: 217 19% 27%;
+    
+    --muted: 220 14% 96%; 
+    --muted-foreground: 220 9% 46%; 
+    
+    --card: 0 0% 100%;
+    --card-foreground: 217 19% 27%;
+    
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 213 71% 20%;
+    
+    --secondary: 210 100% 95%; 
+    --secondary-foreground: 213 71% 20%;
+    
+    --accent: 207 94% 84%; 
+    --accent-foreground: 213 71% 20%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 217 19% 27%;
+    
+    --radius: 0.75rem; 
+    
+    --hero-gradient: linear-gradient(135deg, hsl(207 94% 84%), hsl(210 100% 95%));
+    --hero-overlay: linear-gradient(rgba(11, 61, 145, 0.4), rgba(47, 108, 207, 0.6));
+    --section-bg: hsl(210 100% 95%);
+    --shadow-gentle: 0 4px 6px -1px hsl(213 71% 20% / 0.1), 0 2px 4px -1px hsl(213 71% 20% / 0.06);
+    --shadow-card: 0 10px 15px -3px hsl(213 71% 20% / 0.1), 0 4px 6px -2px hsl(213 71% 20% / 0.05);
+  }
+
+  .dark {
+    --background: 213 71% 20%;
+    --foreground: 0 0% 100%;
+    --card: 213 71% 20%;
+    --card-foreground: 0 0% 100%;
+    --popover: 213 71% 20%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 207 94% 84%;
+    --primary-foreground: 213 71% 20%;
+    --secondary: 216 65% 56%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 213 71% 25%;
+    --muted-foreground: 220 9% 65%;
+    --accent: 207 94% 84%;
+    --accent-foreground: 213 71% 20%;
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 213 71% 25%;
+    --input: 213 71% 25%;
+    --ring: 207 94% 84%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground font-inter;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-poppins font-semibold;
+  }
+  
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  .skip-link {
+    @apply absolute -top-10 left-4 bg-navy text-navy-foreground px-4 py-2 rounded-md z-50 transition-all duration-200;
+    @apply focus:top-4;
+  }
+}
+
+@layer components {
+
+  .btn-primary {
+    @apply bg-blue-medium text-blue-medium-foreground hover:bg-blue-medium/90 px-6 py-3 rounded-lg font-medium transition-all duration-200 shadow-gentle hover:shadow-card;
+  }
+  
+  .btn-secondary {
+    @apply border-2 border-navy text-navy hover:bg-blue-light px-6 py-3 rounded-lg font-medium transition-all duration-200;
+  }
+  
+  .btn-hero {
+    @apply bg-blue-medium text-blue-medium-foreground hover:bg-blue-medium/90 px-8 py-4 rounded-lg font-semibold text-lg transition-all duration-200 shadow-card hover:shadow-xl hover:scale-105;
+  }
+  
+  .card-gentle {
+    @apply bg-card rounded-xl shadow-gentle border border-border p-6 transition-all duration-200 hover:shadow-card;
+  }
+  
+  .card-animal {
+    @apply bg-card rounded-xl shadow-gentle border border-border overflow-hidden transition-all duration-200 hover:shadow-card hover:scale-[1.02];
+  }
+  
+  .section-light {
+    @apply bg-blue-light;
+  }
+  
+  .form-input {
+    @apply border border-input bg-background px-3 py-2 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-ring focus:border-ring;
+  }
+  
+  .tag {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-light text-blue-light-foreground;
+  }
+  
+  .tag-success {
+    @apply bg-green-100 text-green-800;
+  }
+  
+  .tag-warning {
+    @apply bg-yellow-100 text-yellow-800;
+  }
+}
+
+@layer utilities {
+
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out;
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 0.6s ease-out;
+  }
+  
+  .animate-scale-in {
+    animation: scaleIn 0.3s ease-out;
+  }
+  
+  .bg-hero-gradient {
+    background: var(--hero-gradient);
+  }
+  
+  .bg-hero-overlay {
+    background: var(--hero-overlay);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
